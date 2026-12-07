@@ -34,30 +34,38 @@ smartbooking/
 └── README.md
 ```
 
-### Instalación y ejecución local
+## Instalación y Ejecución Local
 
-1. Clonar el repositorio:
-   git clone <URL_DEL_REPOSITORIO>
-   cd smartbooking
+### 1. Clonar el repositorio
 
-2. Backend (Django + MySQL):
-   Entrar a backend/, crear y activar el entorno virtual:
-   cd backend
-   python -m venv venv
-   venv\Scripts\activate
+`git clone <URL_DEL_REPOSITORIO>`  
+`cd smartbooking`
 
-   Instalar dependencias:
-   pip install django djangorestframework django-cors-headers mysqlclient
+### 2. Backend (Django + MySQL)
 
-   Configurar la conexión a MySQL en settings.py y aplicar migraciones:
-   python manage.py makemigrations
-   python manage.py migrate
+Entrar a `backend/`, crear y activar el entorno virtual:
 
-   Levantar el servidor:
-   python manage.py runserver
+`cd backend`  
+`python -m venv venv`  
+`venv\Scripts\activate`
 
-3. Frontend (Angular):
-   En otra terminal, entrar a frontend/, instalar dependencias y ejecutar:
-   cd frontend
-   npm install
-   ng serve
+Instalar dependencias:
+
+`pip install django djangorestframework django-cors-headers mysqlclient`
+
+Configurar la conexión a **MySQL** en `settings.py` y aplicar migraciones:
+
+`python manage.py makemigrations`  
+`python manage.py migrate`
+
+Levantar el servidor:
+
+`python manage.py runserver`
+
+### 3. Frontend (Angular)
+
+En otra terminal, entrar a `frontend/`, instalar dependencias y ejecutar:
+
+`cd frontend`  
+`npm install`  
+`ng serve`

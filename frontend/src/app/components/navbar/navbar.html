@@ -1,0 +1,15 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+  <a class="navbar-brand fw-bold" routerLink="/reservas">SmartBooking</a>
+  <div class="ms-auto d-flex align-items-center gap-3">
+    <ng-container *ngIf="apiService.obtenerUsuarioActual() as user; else invitado">
+      <span class="text-light small">
+        Hola, <strong>{{ user.username }}</strong> ({{ user.rol }})
+      </span>
+      <button class="btn btn-outline-danger btn-sm" (click)="salir()">Cerrar sesión</button>
+    </ng-container>
+    <ng-template #invitado>
+      <a class="btn btn-outline-light btn-sm" routerLink="/login">Ingresar</a>
+      <a class="btn btn-primary btn-sm" routerLink="/registro">Registrarse</a>
+    </ng-template>
+  </div>
+</nav>

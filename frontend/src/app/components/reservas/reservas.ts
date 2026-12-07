@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Api } from '../../services/api';
 
 @Component({
@@ -21,7 +21,10 @@ export class Reservas implements OnInit {
     observaciones: ''
   };
 
-  constructor(private apiService: Api) {}
+  constructor(
+    private apiService: Api,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.usuarioActual = this.apiService.obtenerUsuarioActual();
@@ -31,7 +34,10 @@ export class Reservas implements OnInit {
   cargarReservas(): void {
     const idFiltro = this.usuarioActual.rol === 'ADMIN' ? undefined : this.usuarioActual.id;
     this.apiService.getReservas(idFiltro).subscribe({
-      next: (data) => this.reservas = data,
+      next: (data) => {
+        this.reservas = data;
+        this.cdr.detectChanges();
+      },
       error: (err) => console.error('Error cargando reservas', err)
     });
   }
@@ -93,7 +99,8 @@ export class Reservas implements OnInit {
     if (err.error?.non_field_errors) {
       this.mensajeError = err.error.non_field_errors[0];
     } else {
-      this.mensajeError = 'Revisá los datos ingresados (verificá que la hora de fin sea mayor a la de inicio).';
+      this.mensajeError = 'Revisá los datos ingresados (verificá la fecha y el horario).';
     }
+    this.cdr.detectChanges();
   }
 }

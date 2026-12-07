@@ -13,7 +13,10 @@ import { Reservas } from './components/reservas/reservas';
 @NgModule({
   declarations: [App, Navbar, Login, Registro, Reservas],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
-  providers: [provideHttpClient(), provideBrowserGlobalErrorListeners()],
+  providers: [
+    provideHttpClient(),
+    provideBrowserGlobalErrorListeners()
+  ],
   bootstrap: [App],
 })
 export class AppModule {}

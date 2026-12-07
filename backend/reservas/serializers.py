@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Usuario, Reserva
+from datetime import date
 
 class UsuarioSerializer(serializers.ModelSerializer):
     class Meta:
@@ -28,6 +29,8 @@ class ReservaSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
     def validate(self, data):
+        if data.get('fecha') and data['fecha'] < date.today():
+            raise serializers.ValidationError("No se pueden crear reservas en fechas pasadas.")
         if data.get('hora_inicio') and data.get('hora_fin'):
             if data['hora_inicio'] >= data['hora_fin']:
                 raise serializers.ValidationError("La hora de fin debe ser posterior a la hora de inicio.")
